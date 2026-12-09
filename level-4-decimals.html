@@ -14,13 +14,17 @@ a{color:#1F6B4A}a:hover{color:#163D2C}
 .card.done{border-color:#E3A82B}
 .total{background:#FFFFFF;border:4px solid #EADFCB;border-radius:24px;padding:28px;display:flex;flex-direction:column;gap:12px}
 .total.done{border-color:#E3A82B}
+.super{background:#FFFFFF;border:4px dashed #E3A82B;border-radius:24px;padding:28px;display:flex;flex-direction:column;gap:14px}
+.super.done{border-style:solid}
 .ans{font-family:Nunito,sans-serif;font-weight:800;font-size:22px;color:#1E2A24;width:100%;min-width:0;height:52px;box-sizing:border-box;border:2px solid #8A8170;border-radius:12px;padding:0 12px;background:#FFFFFF}
+.ans.sm{font-size:18px;height:46px;min-width:90px}
 .ans:focus{outline:3px solid #E3A82B;outline-offset:2px}
 .hint{margin:0;font-size:16px;line-height:1.45;background:#FFF4D6;border-radius:12px;padding:10px 12px}
 .hintbtn{align-self:flex-start;min-height:44px;padding:0 4px;border:none;background:none;color:#23487A;font-family:Nunito,sans-serif;font-weight:800;font-size:16px;text-decoration:underline;cursor:pointer}
 .hintbtn:focus-visible{outline:3px solid #E3A82B;outline-offset:2px}
 .fb{margin:0;font-weight:800;font-size:16px;border-radius:10px;padding:8px 12px}
 .fb.bad{background:#FBE3E3;color:#8E1B22}
+.fb.good{background:#DDEFE3;color:#145A37}
 </style>
 
 </head>
@@ -33,8 +37,8 @@ a{color:#1F6B4A}a:hover{color:#163D2C}
 <a href="index.html" style="align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: 999px; background: rgba(255,255,255,0.16); color: #FFFFFF; text-decoration: none; font-weight: 800; font-size: 17px"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg> All challenges</a>
 <p style="margin: 0; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 18px; letter-spacing: 0.06em; text-transform: uppercase; opacity: 0.92">Level 4 · 2-digit by 4-digit multiplication with decimals</p>
 <h1 style="margin: 0; font-family: Fredoka, sans-serif; font-weight: 700; font-size: clamp(40px, 6vw, 68px); line-height: 1">North Star Challenge</h1>
-<p style="margin: 0; max-width: 720px; font-size: 20px; line-height: 1.5">Multiply <strong>how many</strong> gifts by a price with dollars and cents. Watch your decimal point! Show your work on paper.</p>
-<p style="margin: 0; max-width: 720px; font-size: 18px; line-height: 1.5; background: rgba(255,255,255,0.14); border-radius: 14px; padding: 10px 14px">Do your work on paper first, then type your answer. Stuck? Tap <strong>Need a hint?</strong> Your teacher will check your answers.</p>
+<p style="margin: 0; max-width: 760px; font-size: 20px; line-height: 1.5">The true love is shopping! Use the <strong>price list</strong> and multiply prices with dollars and cents. A tag shows the price of ONE gift. How many do you need on each day? Watch your decimal point!</p>
+<p style="margin: 0; max-width: 760px; font-size: 18px; line-height: 1.5; background: rgba(255,255,255,0.14); border-radius: 14px; padding: 10px 14px">Do your work on paper first, then type your answers. Stuck? Tap <strong>Need a hint?</strong> Your teacher will check your answers.</p>
 <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 6px">
 <div style="flex: 1 1 280px; max-width: 520px; height: 20px; border-radius: 999px; background: rgba(255,255,255,0.25); overflow: hidden" id="bar" role="img" aria-label="0 of 12 days answered"><div id="barfill" style="height: 20px; width: 0%; background: #E3A82B; border-radius: 999px"></div></div>
 <p style="margin: 0; font-weight: 800; font-size: 18px" id="answered" aria-live="polite">0 of 12 days answered</p>
@@ -42,11 +46,69 @@ a{color:#1F6B4A}a:hover{color:#163D2C}
 </div>
 </header>
 <main style="max-width: 1120px; margin: 0 auto; padding: 32px 24px 48px; display: flex; flex-direction: column; gap: 32px">
-<div id="grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 20px">
+<section aria-labelledby="plist" style="background: #E7EEF7; border-radius: 24px; padding: 24px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px">
+<h2 id="plist" style="margin: 0; font-family: Fredoka, sans-serif; font-weight: 700; font-size: 30px">North Pole Price List</h2>
+<p style="margin: 0; font-size: 17px; font-weight: 700; color: #4A554F">Each tag shows the price of ONE gift.</p>
 </div>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 12px"><div style="background: #FFFFFF; border: 2px dashed #23487A; border-radius: 16px; padding: 12px 14px; display: flex; flex-direction: column; gap: 2px">
+<p style="margin: 0; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 18px; line-height: 1.15">Calling Birds</p>
+<p style="margin: 0; font-family: Fredoka, sans-serif; font-weight: 700; font-size: 30px; line-height: 1.1; color: #23487A">$24.99</p>
+<p style="margin: 0; font-size: 15px; font-weight: 700; color: #4A554F">each</p>
+</div><div style="background: #FFFFFF; border: 2px dashed #23487A; border-radius: 16px; padding: 12px 14px; display: flex; flex-direction: column; gap: 2px">
+<p style="margin: 0; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 18px; line-height: 1.15">Maids a-Milking</p>
+<p style="margin: 0; font-family: Fredoka, sans-serif; font-weight: 700; font-size: 30px; line-height: 1.1; color: #23487A">$22.25</p>
+<p style="margin: 0; font-size: 15px; font-weight: 700; color: #4A554F">per performer</p>
+</div><div style="background: #FFFFFF; border: 2px dashed #23487A; border-radius: 16px; padding: 12px 14px; display: flex; flex-direction: column; gap: 2px">
+<p style="margin: 0; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 18px; line-height: 1.15">Partridge in a Pear Tree</p>
+<p style="margin: 0; font-family: Fredoka, sans-serif; font-weight: 700; font-size: 30px; line-height: 1.1; color: #23487A">$36.25</p>
+<p style="margin: 0; font-size: 15px; font-weight: 700; color: #4A554F">each</p>
+</div><div style="background: #FFFFFF; border: 2px dashed #23487A; border-radius: 16px; padding: 12px 14px; display: flex; flex-direction: column; gap: 2px">
+<p style="margin: 0; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 18px; line-height: 1.15">Pipers Piping</p>
+<p style="margin: 0; font-family: Fredoka, sans-serif; font-weight: 700; font-size: 30px; line-height: 1.1; color: #23487A">$28.45</p>
+<p style="margin: 0; font-size: 15px; font-weight: 700; color: #4A554F">per performer</p>
+</div><div style="background: #FFFFFF; border: 2px dashed #23487A; border-radius: 16px; padding: 12px 14px; display: flex; flex-direction: column; gap: 2px">
+<p style="margin: 0; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 18px; line-height: 1.15">Geese a-Laying</p>
+<p style="margin: 0; font-family: Fredoka, sans-serif; font-weight: 700; font-size: 30px; line-height: 1.1; color: #23487A">$15.40</p>
+<p style="margin: 0; font-size: 15px; font-weight: 700; color: #4A554F">each</p>
+</div><div style="background: #FFFFFF; border: 2px dashed #23487A; border-radius: 16px; padding: 12px 14px; display: flex; flex-direction: column; gap: 2px">
+<p style="margin: 0; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 18px; line-height: 1.15">Lords a-Leaping</p>
+<p style="margin: 0; font-family: Fredoka, sans-serif; font-weight: 700; font-size: 30px; line-height: 1.1; color: #23487A">$41.15</p>
+<p style="margin: 0; font-size: 15px; font-weight: 700; color: #4A554F">per performer</p>
+</div><div style="background: #FFFFFF; border: 2px dashed #23487A; border-radius: 16px; padding: 12px 14px; display: flex; flex-direction: column; gap: 2px">
+<p style="margin: 0; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 18px; line-height: 1.15">Drummers Drumming</p>
+<p style="margin: 0; font-family: Fredoka, sans-serif; font-weight: 700; font-size: 30px; line-height: 1.1; color: #23487A">$19.95</p>
+<p style="margin: 0; font-size: 15px; font-weight: 700; color: #4A554F">per performer</p>
+</div><div style="background: #FFFFFF; border: 2px dashed #23487A; border-radius: 16px; padding: 12px 14px; display: flex; flex-direction: column; gap: 2px">
+<p style="margin: 0; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 18px; line-height: 1.15">Gold Rings</p>
+<p style="margin: 0; font-family: Fredoka, sans-serif; font-weight: 700; font-size: 30px; line-height: 1.1; color: #23487A">$89.95</p>
+<p style="margin: 0; font-size: 15px; font-weight: 700; color: #4A554F">each</p>
+</div><div style="background: #FFFFFF; border: 2px dashed #23487A; border-radius: 16px; padding: 12px 14px; display: flex; flex-direction: column; gap: 2px">
+<p style="margin: 0; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 18px; line-height: 1.15">Turtle Doves</p>
+<p style="margin: 0; font-family: Fredoka, sans-serif; font-weight: 700; font-size: 30px; line-height: 1.1; color: #23487A">$18.50</p>
+<p style="margin: 0; font-size: 15px; font-weight: 700; color: #4A554F">each</p>
+</div><div style="background: #FFFFFF; border: 2px dashed #23487A; border-radius: 16px; padding: 12px 14px; display: flex; flex-direction: column; gap: 2px">
+<p style="margin: 0; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 18px; line-height: 1.15">Ladies Dancing</p>
+<p style="margin: 0; font-family: Fredoka, sans-serif; font-weight: 700; font-size: 30px; line-height: 1.1; color: #23487A">$35.80</p>
+<p style="margin: 0; font-size: 15px; font-weight: 700; color: #4A554F">per performer</p>
+</div><div style="background: #FFFFFF; border: 2px dashed #23487A; border-radius: 16px; padding: 12px 14px; display: flex; flex-direction: column; gap: 2px">
+<p style="margin: 0; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 18px; line-height: 1.15">Swans a-Swimming</p>
+<p style="margin: 0; font-family: Fredoka, sans-serif; font-weight: 700; font-size: 30px; line-height: 1.1; color: #23487A">$48.60</p>
+<p style="margin: 0; font-size: 15px; font-weight: 700; color: #4A554F">each</p>
+</div><div style="background: #FFFFFF; border: 2px dashed #23487A; border-radius: 16px; padding: 12px 14px; display: flex; flex-direction: column; gap: 2px">
+<p style="margin: 0; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 18px; line-height: 1.15">French Hens</p>
+<p style="margin: 0; font-family: Fredoka, sans-serif; font-weight: 700; font-size: 30px; line-height: 1.1; color: #23487A">$12.75</p>
+<p style="margin: 0; font-size: 15px; font-weight: 700; color: #4A554F">each</p>
+</div>
+</div>
+</section>
+<section aria-labelledby="days" style="display: flex; flex-direction: column; gap: 16px">
+<h2 id="days" style="margin: 0; font-family: Fredoka, sans-serif; font-weight: 700; font-size: 30px">The Twelve Days</h2>
+<div id="grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px"></div>
+</section>
 <section aria-labelledby="gt" class="total" id="totalSec">
 <div style="display: flex; align-items: center; gap: 12px"><svg width="36" height="36" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l3 6.6 7.2.8-5.4 4.9 1.5 7.1L12 17.6l-6.3 3.6 1.5-7.1L1.8 9.2 9 8.4z" fill="#E3A82B"></path></svg><h2 id="gt" style="margin: 0; font-family: Fredoka, sans-serif; font-weight: 700; font-size: 32px">The Grand Total</h2></div>
-<p style="margin: 0; font-size: 19px; line-height: 1.5">Add up your twelve answers. What is the grand total?</p>
+<p style="margin: 0; font-size: 19px; line-height: 1.5">Add up the cost of all twelve days. How much does Christmas cost?</p>
 <label for="grand" style="font-size: 15px; font-weight: 700; color: #4A554F">Your grand total</label>
 <div style="display: flex; gap: 10px; align-items: center; max-width: 460px">
 <span style="font-size: 28px; font-weight: 800" aria-hidden="true">$</span>
@@ -55,43 +117,75 @@ a{color:#1F6B4A}a:hover{color:#163D2C}
 <p style="margin: 0; font-size: 17px; line-height: 1.5; background: #FFF4D6; border-radius: 12px; padding: 10px 14px"><strong>Check your own work:</strong> add your twelve answers a second time in a different order. Do you get the same total?</p>
 </section>
 <div data-show="allDone" hidden>
-<section style="background: #163D2C; color: #FFFFFF; border-radius: 24px; padding: 32px; display: flex; flex-wrap: wrap; align-items: center; gap: 20px">
-<svg width="64" height="64" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l3 6.6 7.2.8-5.4 4.9 1.5 7.1L12 17.6l-6.3 3.6 1.5-7.1L1.8 9.2 9 8.4z" fill="#E3A82B"></path></svg>
+<section style="background: #163D2C; color: #FFFFFF; border-radius: 24px; padding: 28px 32px; display: flex; flex-wrap: wrap; align-items: center; gap: 20px">
+<svg width="56" height="56" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l3 6.6 7.2.8-5.4 4.9 1.5 7.1L12 17.6l-6.3 3.6 1.5-7.1L1.8 9.2 9 8.4z" fill="#E3A82B"></path></svg>
 <div style="flex: 1 1 300px; display: flex; flex-direction: column; gap: 6px">
-<h2 style="margin: 0; font-family: Fredoka, sans-serif; font-weight: 700; font-size: 34px">Shopping list finished!</h2>
-<p style="margin: 0; font-size: 19px; line-height: 1.5; color: #E4EFE8">You answered all twelve days and the grand total. Show your teacher your answers and your work.</p>
+<h2 style="margin: 0; font-family: Fredoka, sans-serif; font-weight: 700; font-size: 32px">Shopping list finished!</h2>
+<p style="margin: 0; font-size: 19px; line-height: 1.5; color: #E4EFE8">Show your teacher your answers and your work. Ready for more? Try the Super Challenge below.</p>
 </div>
-<a href="index.html" style="display: inline-flex; align-items: center; min-height: 56px; padding: 0 24px; border-radius: 16px; background: #E3A82B; color: #1E2A24; text-decoration: none; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 20px">Pick another level</a>
 </section>
 </div>
+<section aria-labelledby="sc" class="super" id="superSec">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px">
+<span style="display: inline-flex; align-items: center; gap: 8px; background: #E3A82B; color: #1E2A24; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 16px; letter-spacing: 0.06em; text-transform: uppercase; padding: 6px 14px; border-radius: 999px"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l3 6.6 7.2.8-5.4 4.9 1.5 7.1L12 17.6l-6.3 3.6 1.5-7.1L1.8 9.2 9 8.4z" fill="#1E2A24"></path></svg> Super Challenge</span>
+</div>
+<h2 id="sc" style="margin: 0; font-family: Fredoka, sans-serif; font-weight: 700; font-size: 34px; line-height: 1.1">What if you bought every gift every time it is sung?</h2>
+<p style="margin: 0; font-size: 19px; line-height: 1.55; max-width: 820px">In the song, the gifts pile up. On Day 2 the true love gives 2 turtle doves <em>and another</em> partridge. On Day 3: 3 French hens, 2 more turtle doves and another partridge. By Day 12 that is a LOT of birds! Use the same price list to find the cost of every gift, every time.</p>
+<div id="superHints" style="display: flex; flex-direction: column; gap: 10px"></div>
+<div style="display: flex; flex-wrap: wrap; gap: 4px 16px"><button type="button" class="hintbtn" id="superNext">Need a hint?</button><button type="button" class="hintbtn" id="superHide" hidden>Hide hints</button></div>
+<div style="overflow-x: auto; background: #FFFFFF; border-radius: 16px; border: 2px solid #EADFCB">
+<table style="border-collapse: collapse; width: 100%; min-width: 600px">
+<thead><tr>
+<th scope="col" style="text-align: left; padding: 10px; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 16px; border-bottom: 2px solid #1E2A24">Gift</th>
+<th scope="col" style="text-align: right; padding: 10px; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 16px; border-bottom: 2px solid #1E2A24">Price of one</th>
+<th scope="col" style="text-align: left; padding: 10px; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 16px; border-bottom: 2px solid #1E2A24">How many in all?</th>
+<th scope="col" style="text-align: left; padding: 10px; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 16px; border-bottom: 2px solid #1E2A24">Cost of them all</th>
+</tr></thead>
+<tbody id="superBody"></tbody>
+</table>
+</div>
+<label for="superGrand" style="font-size: 15px; font-weight: 700; color: #4A554F">Super Challenge grand total</label>
+<div style="display: flex; gap: 10px; align-items: center; max-width: 460px">
+<span style="font-size: 28px; font-weight: 800" aria-hidden="true">$</span>
+<input id="superGrand" class="ans" style="font-size: 26px; height: 60px" type="text" inputmode="decimal" autocomplete="off" value="">
+</div>
+<div data-show="superDone" hidden><p class="fb good" role="status">Super Challenge answered! Show your teacher how you found it.</p></div>
+</section>
 <div style="display: flex; justify-content: center">
 <button type="button" class="hintbtn" style="font-size: 17px" data-act="reset">Start over</button>
 </div>
 </main>
 </div>
 <script>
-window.LEVEL = { mode: "dec", dec: true,
-  data: [{"d": 1, "gift": "1 Partridge in a Pear Tree", "priceLine": "$36.25 each", "price": 36.25, "hints": ["Anything times 1 stays the same!"]}, {"d": 2, "gift": "2 Turtle Doves", "priceLine": "$18.50 each", "price": 18.5, "hints": ["Pretend there is no decimal point: multiply 2 × 1850.", "Now put the decimal point back: count two places from the right, because the price has cents.", "Check it: $18.50 is close to $19, and 2 × $19 = $38. Your answer should be close to $38."]}, {"d": 3, "gift": "3 French Hens", "priceLine": "$12.75 each", "price": 12.75, "hints": ["Pretend there is no decimal point: multiply 3 × 1275.", "Now put the decimal point back: count two places from the right, because the price has cents.", "Check it: $12.75 is close to $13, and 3 × $13 = $39. Your answer should be close to $39."]}, {"d": 4, "gift": "4 Calling Birds", "priceLine": "$24.99 each", "price": 24.99, "hints": ["Pretend there is no decimal point: multiply 4 × 2499.", "Now put the decimal point back: count two places from the right, because the price has cents.", "Check it: $24.99 is close to $25, and 4 × $25 = $100. Your answer should be close to $100."]}, {"d": 5, "gift": "5 Gold Rings", "priceLine": "$89.95 each", "price": 89.95, "hints": ["Pretend there is no decimal point: multiply 5 × 8995.", "Now put the decimal point back: count two places from the right, because the price has cents.", "Check it: $89.95 is close to $90, and 5 × $90 = $450. Your answer should be close to $450."]}, {"d": 6, "gift": "6 Geese a-Laying", "priceLine": "$15.40 each", "price": 15.4, "hints": ["Pretend there is no decimal point: multiply 6 × 1540.", "Now put the decimal point back: count two places from the right, because the price has cents.", "Check it: $15.40 is close to $15, and 6 × $15 = $90. Your answer should be close to $90."]}, {"d": 7, "gift": "7 Swans a-Swimming", "priceLine": "$48.60 each", "price": 48.6, "hints": ["Pretend there is no decimal point: multiply 7 × 4860.", "Now put the decimal point back: count two places from the right, because the price has cents.", "Check it: $48.60 is close to $49, and 7 × $49 = $343. Your answer should be close to $343."]}, {"d": 8, "gift": "8 Maids a-Milking", "priceLine": "$22.25 per performer", "price": 22.25, "hints": ["Pretend there is no decimal point: multiply 8 × 2225.", "Now put the decimal point back: count two places from the right, because the price has cents.", "Check it: $22.25 is close to $22, and 8 × $22 = $176. Your answer should be close to $176."]}, {"d": 9, "gift": "9 Ladies Dancing", "priceLine": "$35.80 per performer", "price": 35.8, "hints": ["Pretend there is no decimal point: multiply 9 × 3580.", "Now put the decimal point back: count two places from the right, because the price has cents.", "Check it: $35.80 is close to $36, and 9 × $36 = $324. Your answer should be close to $324."]}, {"d": 10, "gift": "10 Lords a-Leaping", "priceLine": "$41.15 per performer", "price": 41.15, "hints": ["Pretend there is no decimal point: multiply 10 × 4115.", "Now put the decimal point back: count two places from the right, because the price has cents.", "Check it: $41.15 is close to $41, and 10 × $41 = $410. Your answer should be close to $410."]}, {"d": 11, "gift": "11 Pipers Piping", "priceLine": "$28.45 per performer", "price": 28.45, "hints": ["Pretend there is no decimal point: multiply 11 × 2845.", "Now put the decimal point back: count two places from the right, because the price has cents.", "Check it: $28.45 is close to $28, and 11 × $28 = $308. Your answer should be close to $308."]}, {"d": 12, "gift": "12 Drummers Drumming", "priceLine": "$19.95 per performer", "price": 19.95, "hints": ["Pretend there is no decimal point: multiply 12 × 1995.", "Now put the decimal point back: count two places from the right, because the price has cents.", "Check it: $19.95 is close to $20, and 12 × $20 = $240. Your answer should be close to $240."]}],
+window.LEVEL = { data: [{"d": 1, "ordinal": "first", "gift": "A Partridge in a Pear Tree", "giftLower": "partridge in a pear tree", "price": "$36.25", "hints": ["On the first day there is just one gift: a partridge in a pear tree.", "Find the partridge on the price list. One partridge costs exactly the price on its tag."]}, {"d": 2, "ordinal": "second", "gift": "Turtle Doves", "giftLower": "turtle doves", "price": "$18.50", "hints": ["Sing it! “On the second day of Christmas…” The day number tells you how many turtle doves to buy.", "Find Turtle Doves on the price list. The tag shows the price of just ONE.", "Pretend there is no decimal point: multiply 2 × 1850. Then put the point back, two places from the right.", "Check it: $18.50 is close to $19, and 2 × $19 = $38. Your answer should be close to that."]}, {"d": 3, "ordinal": "third", "gift": "French Hens", "giftLower": "french hens", "price": "$12.75", "hints": ["Sing it! “On the third day of Christmas…” The day number tells you how many french hens to buy.", "Find French Hens on the price list. The tag shows the price of just ONE.", "Pretend there is no decimal point: multiply 3 × 1275. Then put the point back, two places from the right.", "Check it: $12.75 is close to $13, and 3 × $13 = $39. Your answer should be close to that."]}, {"d": 4, "ordinal": "fourth", "gift": "Calling Birds", "giftLower": "calling birds", "price": "$24.99", "hints": ["Sing it! “On the fourth day of Christmas…” The day number tells you how many calling birds to buy.", "Find Calling Birds on the price list. The tag shows the price of just ONE.", "Pretend there is no decimal point: multiply 4 × 2499. Then put the point back, two places from the right.", "Check it: $24.99 is close to $25, and 4 × $25 = $100. Your answer should be close to that."]}, {"d": 5, "ordinal": "fifth", "gift": "Gold Rings", "giftLower": "gold rings", "price": "$89.95", "hints": ["Sing it! “On the fifth day of Christmas…” The day number tells you how many gold rings to buy.", "Find Gold Rings on the price list. The tag shows the price of just ONE.", "Pretend there is no decimal point: multiply 5 × 8995. Then put the point back, two places from the right.", "Check it: $89.95 is close to $90, and 5 × $90 = $450. Your answer should be close to that."]}, {"d": 6, "ordinal": "sixth", "gift": "Geese a-Laying", "giftLower": "geese a-laying", "price": "$15.40", "hints": ["Sing it! “On the sixth day of Christmas…” The day number tells you how many geese a-laying to buy.", "Find Geese a-Laying on the price list. The tag shows the price of just ONE.", "Pretend there is no decimal point: multiply 6 × 1540. Then put the point back, two places from the right.", "Check it: $15.40 is close to $15, and 6 × $15 = $90. Your answer should be close to that."]}, {"d": 7, "ordinal": "seventh", "gift": "Swans a-Swimming", "giftLower": "swans a-swimming", "price": "$48.60", "hints": ["Sing it! “On the seventh day of Christmas…” The day number tells you how many swans a-swimming to buy.", "Find Swans a-Swimming on the price list. The tag shows the price of just ONE.", "Pretend there is no decimal point: multiply 7 × 4860. Then put the point back, two places from the right.", "Check it: $48.60 is close to $49, and 7 × $49 = $343. Your answer should be close to that."]}, {"d": 8, "ordinal": "eighth", "gift": "Maids a-Milking", "giftLower": "maids a-milking", "price": "$22.25", "hints": ["Sing it! “On the eighth day of Christmas…” The day number tells you how many maids a-milking to buy.", "Find Maids a-Milking on the price list. The tag shows the price of just ONE.", "Pretend there is no decimal point: multiply 8 × 2225. Then put the point back, two places from the right.", "Check it: $22.25 is close to $22, and 8 × $22 = $176. Your answer should be close to that."]}, {"d": 9, "ordinal": "ninth", "gift": "Ladies Dancing", "giftLower": "ladies dancing", "price": "$35.80", "hints": ["Sing it! “On the ninth day of Christmas…” The day number tells you how many ladies dancing to buy.", "Find Ladies Dancing on the price list. The tag shows the price of just ONE.", "Pretend there is no decimal point: multiply 9 × 3580. Then put the point back, two places from the right.", "Check it: $35.80 is close to $36, and 9 × $36 = $324. Your answer should be close to that."]}, {"d": 10, "ordinal": "tenth", "gift": "Lords a-Leaping", "giftLower": "lords a-leaping", "price": "$41.15", "hints": ["Sing it! “On the tenth day of Christmas…” The day number tells you how many lords a-leaping to buy.", "Find Lords a-Leaping on the price list. The tag shows the price of just ONE.", "Pretend there is no decimal point: multiply 10 × 4115. Then put the point back, two places from the right.", "Check it: $41.15 is close to $41, and 10 × $41 = $410. Your answer should be close to that."]}, {"d": 11, "ordinal": "eleventh", "gift": "Pipers Piping", "giftLower": "pipers piping", "price": "$28.45", "hints": ["Sing it! “On the eleventh day of Christmas…” The day number tells you how many pipers piping to buy.", "Find Pipers Piping on the price list. The tag shows the price of just ONE.", "Pretend there is no decimal point: multiply 11 × 2845. Then put the point back, two places from the right.", "Check it: $28.45 is close to $28, and 11 × $28 = $308. Your answer should be close to that."]}, {"d": 12, "ordinal": "twelfth", "gift": "Drummers Drumming", "giftLower": "drummers drumming", "price": "$19.95", "hints": ["Sing it! “On the twelfth day of Christmas…” The day number tells you how many drummers drumming to buy.", "Find Drummers Drumming on the price list. The tag shows the price of just ONE.", "Pretend there is no decimal point: multiply 12 × 1995. Then put the point back, two places from the right.", "Check it: $19.95 is close to $20, and 12 × $20 = $240. Your answer should be close to that."]}],
+  superHints: ["Start with the partridge. It is sung on every day, from Day 1 to Day 12. How many partridges is that?", "Turtle doves start on Day 2, so they are sung on 11 days, 2 doves each time. French hens are sung on 10 days, 3 hens each time.", "See the pattern? (how many each time) × (number of days it is sung) = how many in all. Then use the price of one to find the cost."],
   card: function (v, esc) { return `<article class="card">
 <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px">
 <span style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: 17px; letter-spacing: 0.05em; text-transform: uppercase; color: #23487A">Day ${esc(v.d)}</span>
 <svg width="34" height="39" viewBox="0 0 44 51" aria-hidden="true"><rect x="17" y="1" width="10" height="8" rx="2" fill="#E3A82B"></rect><circle cx="22" cy="30" r="20" fill="#23487A"></circle><path d="M5 25 Q22 34 39 25" stroke="#FFFFFF" stroke-width="3" fill="none" opacity="0.55"></path><circle cx="14" cy="38" r="2.5" fill="#FFFFFF" opacity="0.7"></circle><circle cx="30" cy="38" r="2.5" fill="#FFFFFF" opacity="0.7"></circle></svg>
 </div>
+<p style="margin: 0; font-size: 16px; font-style: italic; line-height: 1.4; color: #4A554F">On the ${esc(v.ordinal)} day of Christmas, my true love gave to me…</p>
 <h2 style="margin: 0; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 23px; line-height: 1.15">${esc(v.gift)}</h2>
-<p style="margin: 0; font-size: 17px; font-weight: 700; color: #4A554F">${esc(v.priceLine)}</p>
-<p style="margin: 0; font-size: 22px; font-weight: 800; background: #E7EEF7; border-radius: 12px; padding: 10px 12px" data-role="eq">${v.eq}</p>
-<label for="${esc(v.inputId)}" style="font-size: 15px; font-weight: 700; color: #4A554F">${esc(v.label)}</label>
-<div style="display: flex; gap: 8px; align-items: center">
-<span style="font-size: 24px; font-weight: 800" aria-hidden="true">$</span>
-<input id="${esc(v.inputId)}" class="ans" type="text" inputmode="decimal" autocomplete="off" value="" data-role="input">
+<div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end">
+<div style="display: flex; flex-direction: column; gap: 4px; width: 92px">
+<label for="${esc(v.qtyId)}" style="font-size: 15px; font-weight: 700; color: #4A554F">How many?</label>
+<input id="${esc(v.qtyId)}" class="ans" type="text" inputmode="numeric" autocomplete="off" value="" data-role="qty">
+</div>
+<div style="display: flex; flex-direction: column; gap: 4px; flex: 1 1 140px; min-width: 0">
+<label for="${esc(v.costId)}" style="font-size: 15px; font-weight: 700; color: #4A554F">Cost of Day ${esc(v.d)}</label>
+<div style="display: flex; align-items: center; gap: 6px"><span style="font-size: 24px; font-weight: 800" aria-hidden="true">$</span><input id="${esc(v.costId)}" class="ans" type="text" inputmode="decimal" autocomplete="off" value="" data-role="cost"></div>
+</div>
 </div>
 <div data-show="notNumber" hidden><p class="fb bad" role="status">Use numbers only, like 245.</p></div>
 <div data-role="hints" style="display: flex; flex-direction: column; gap: 10px"></div>
-<div style="display: flex; flex-wrap: wrap; gap: 4px 16px">
-<button type="button" class="hintbtn" data-act="next">Need a hint?</button>
-<button type="button" class="hintbtn" data-act="hide" hidden>Hide hints</button>
-</div>
-</article>`; } };
+<div style="display: flex; flex-wrap: wrap; gap: 4px 16px"><button type="button" class="hintbtn" data-act="next">Need a hint?</button><button type="button" class="hintbtn" data-act="hide" hidden>Hide hints</button></div>
+</article>`; },
+  srow: function (v, esc) { return `<tr>
+<th scope="row" style="text-align: left; padding: 8px 10px; font-size: 17px; font-weight: 700; border-bottom: 1px solid #EADFCB">${esc(v.gift)}</th>
+<td style="padding: 8px 10px; font-size: 17px; font-weight: 800; text-align: right; border-bottom: 1px solid #EADFCB; white-space: nowrap">${esc(v.price)}</td>
+<td style="padding: 6px 10px; border-bottom: 1px solid #EADFCB"><input id="${esc(v.qtyId)}" aria-label="How many ${esc(v.giftLower)} in all" class="ans sm" type="text" inputmode="numeric" autocomplete="off" value="" data-role="qty"></td>
+<td style="padding: 6px 10px; border-bottom: 1px solid #EADFCB"><div style="display: flex; align-items: center; gap: 6px"><span style="font-size: 20px; font-weight: 800" aria-hidden="true">$</span><input id="${esc(v.costId)}" aria-label="Cost of all the ${esc(v.giftLower)}" class="ans sm" type="text" inputmode="decimal" autocomplete="off" value="" data-role="cost"></div></td>
+</tr>`; } };
 </script>
 <script src="js/activity.js"></script>
 </body>

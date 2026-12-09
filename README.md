@@ -13,10 +13,10 @@ Plain HTML, CSS and JavaScript. There is no build step.
 | `level-3-multiplication.html` | Sleigh Ride: 1- and 2-digit by 2-digit multiplication |
 | `level-4-decimals.html` | North Star Challenge: 2-digit by 4-digit multiplication with decimals |
 | `printables.html` | Teacher menu for every printable |
-| `print/` | 11 Letter-size sheets in colour and B&W, plus `all-colour.html` and `all-bw.html` |
+| `print/` | 17 Letter-size sheets in colour and B&W, plus `all-colour.html` and `all-bw.html` |
 | `js/activity.js` | Answer checking, hints and progress for the four levels |
 
-The levels give step-by-step hints but never say whether an answer is right, and the answers are not in the page code. Check student work with the answer key printables. Student answers are not saved; refreshing a level starts it over.
+Each level has a price list of single-item prices; students work out how many of each gift they need. The levels give step-by-step hints but never say whether an answer is right, and the answers are not in the page code. Check student work with the answer key printables. Student answers are not saved; refreshing a level starts it over.
 
 ## Put it on Vercel
 
