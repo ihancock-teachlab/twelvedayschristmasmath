@@ -7,7 +7,8 @@ Plain HTML, CSS and JavaScript. There is no build step.
 
 | Path | What it is |
 |---|---|
-| `index.html` | Student landing page: pick one of four levels |
+| `index.html` | Home page: the animated story and the puzzle, with a Start button |
+| `challenges.html` | Pick one of four levels |
 | `level-1-basic-facts.html` | Elf Express: basic multiplication facts |
 | `level-2-addition.html` | Reindeer Run: adding whole-dollar amounts |
 | `level-3-multiplication.html` | Sleigh Ride: 1- and 2-digit by 2-digit multiplication |
